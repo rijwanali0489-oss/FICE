@@ -495,50 +495,72 @@ footer{
 
     <!-- ADMISSION -->
 
-    <div id="admission" class="page">
-      <section class="panel">
-        <h3>New Student Admission</h3>
-        <p class="muted">Enter student details below.</p>
+<div id="admission" class="page">
+<section class="panel">
 
-        <form id="admissionForm">
+<h3>New Student Admission</h3>
+<p class="muted">FICE Official Student Registration Form</p>
 
-          <label>Student Name</label>
-          <input id="name" required placeholder="Enter student name">
+<form id="admissionForm">
 
-          <label>Father's Name</label>
-          <input id="father" required placeholder="Enter father's name">
+<label>Student Registration Number</label>
+<input id="studentId" readonly placeholder="Automatic Registration ID">
 
-          <label>Mobile Number</label>
-          <input id="phone" type="tel" required
-          pattern="[0-9]{10}" maxlength="10"
-          placeholder="10 digit mobile number">
+<label>Student Name *</label>
+<input id="name" required placeholder="Enter student full name">
 
-          <label>Course Name</label>
-          <select id="course" required>
-            <option value="">Select Course</option>
-            <option>ADCA</option>
-            <option>DCA</option>
-            <option>CCC</option>
-            <option>Tally</option>
-            <option>Basic Computer</option>
-            <option>Other</option>
-          </select>
+<label>Father's Name *</label>
+<input id="father" required placeholder="Enter father's name">
 
-          <label>Total Course Fee (₹)</label>
-          <input id="fee" type="number" min="1" required
-          placeholder="Enter total course fee">
+<label>Mother's Name</label>
+<input id="mother" placeholder="Enter mother's name">
 
-          <label>Fee Paid (₹)</label>
-          <input id="paid" type="number" min="0" value="0" required
-          placeholder="Enter amount paid">
+<label>Date of Birth</label>
+<input id="dob" type="date">
 
-          <button class="action" type="submit">
-            Save Admission
-          </button>
+<label>Gender</label>
+<select id="gender">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
 
-        </form>
-      </section>
-    </div>
+<label>Mobile Number *</label>
+<input id="phone" type="tel" required
+pattern="[0-9]{10}" maxlength="10"
+placeholder="10 digit mobile number">
+
+<label>Full Address</label>
+<input id="address" placeholder="Village, Post, District">
+
+<label>Course Name *</label>
+<select id="course" required>
+<option value="">Select Course</option>
+<option>ADCA</option>
+<option>DCA</option>
+<option>CCC</option>
+<option>Tally</option>
+<option>Basic Computer</option>
+<option>Other</option>
+</select>
+
+<label>Admission Date *</label>
+<input id="admissionDate" type="date" required>
+
+<label>Total Course Fee (₹) *</label>
+<input id="fee" type="number" min="1" required>
+
+<label>Fee Paid (₹)</label>
+<input id="paid" type="number" min="0" value="0" required>
+
+<button class="action" type="submit">
+Save Admission
+</button>
+
+</form>
+</section>
+</div>
 
     <!-- STUDENTS -->
 
@@ -714,6 +736,12 @@ function showPage(id,button){
 
 // NEW ADMISSION
 
+function generateStudentId(){
+  return "FICE-" +
+    new Date().getFullYear() + "-" +
+    String(Date.now()).slice(-6);
+}
+
 document.getElementById("admissionForm")
 .addEventListener("submit",function(e){
 
@@ -721,31 +749,43 @@ document.getElementById("admissionForm")
 
   const n=document.getElementById("name").value.trim();
   const f=document.getElementById("father").value.trim();
+  const m=document.getElementById("mother").value.trim();
+  const dob=document.getElementById("dob").value;
+  const gender=document.getElementById("gender").value;
   const p=document.getElementById("phone").value.trim();
+  const address=document.getElementById("address").value.trim();
   const c=document.getElementById("course").value;
+  const date=document.getElementById("admissionDate").value;
   const fee=Number(document.getElementById("fee").value);
   const paid=Number(document.getElementById("paid").value);
 
-  if(!n||!f||!p||!c||!Number.isFinite(fee)||
-     !Number.isFinite(paid)||fee<=0||paid<0||paid>fee){
+  if(!n || !f || !p || !c || !date ||
+     !Number.isFinite(fee) || fee<=0 ||
+     !Number.isFinite(paid) || paid<0 || paid>fee){
     alert("Please check all admission details.");
     return;
   }
 
-  students.push({
-    id:"FICE"+Date.now(),
+  const student={
+    id:generateStudentId(),
     n:n,
     f:f,
+    m:m,
+    dob:dob,
+    gender:gender,
     p:p,
+    address:address,
     c:c,
+    date:date,
     fee:fee,
-    paid:paid,
-    date:new Date().toLocaleDateString("en-IN")
-  });
+    paid:paid
+  };
+
+  students.push(student);
 
   save();
 
-  alert("Admission saved successfully!");
+  alert("Student Admission Saved Successfully!");
 
   this.reset();
 
@@ -756,6 +796,7 @@ document.getElementById("admissionForm")
   );
 
   showPage("students",studentButton);
+
 });
 
 // UPDATE DASHBOARD AND TABLES
