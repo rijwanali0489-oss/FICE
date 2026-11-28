@@ -3,133 +3,847 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FICE Management System</title>
+<title>FICE | Management System</title>
+
 <style>
+:root{
+  --navy:#101b32;
+  --navy2:#192943;
+  --navy3:#233653;
+  --gold:#d6b45c;
+  --gold2:#f0d58d;
+  --bg:#f3f5f9;
+  --white:#ffffff;
+  --text:#192338;
+  --muted:#8994a7;
+  --border:#e6e9ef;
+}
+
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
-header{background:#14213d;color:white;padding:22px}
-header h1{margin:0;font-size:25px}
-header p{margin:8px 0 0;color:#cbd5e1}
-nav{background:#1e293b;padding:12px;display:flex;gap:10px;flex-wrap:wrap}
-nav button{background:#334155;color:white;border:0;padding:12px;border-radius:7px}
-main{padding:20px;max-width:1100px;margin:auto}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
-.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px #0001}
-.card h3{color:#64748b;margin:0 0 10px}
-.card strong{font-size:26px;color:#1d4ed8}
-section{background:white;padding:20px;border-radius:12px;margin-top:20px}
-input{padding:12px;width:100%;margin:7px 0;border:1px solid #cbd5e1;border-radius:7px}
-.action{background:#1d4ed8;color:white;border:0;padding:12px 18px;border-radius:7px;margin-top:10px}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}
-th{background:#eaf0ff}
-.small{color:#64748b}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.app{
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:255px;
+  background:var(--navy);
+  color:white;
+  min-height:100vh;
+  padding:22px 14px;
+  flex-shrink:0;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 10px 25px;
+  border-bottom:1px solid #34435a;
+}
+
+.logo{
+  width:45px;
+  height:45px;
+  background:var(--gold);
+  color:var(--navy);
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.brand h2{
+  margin:0;
+  color:var(--gold2);
+  font-size:23px;
+}
+
+.brand p{
+  font-size:10px;
+  color:#b8c1d0;
+  margin:5px 0 0;
+}
+
+.menu-title{
+  color:#8996aa;
+  font-size:10px;
+  letter-spacing:2px;
+  padding:22px 12px 10px;
+}
+
+.menu button{
+  display:flex;
+  width:100%;
+  padding:13px 12px;
+  margin:4px 0;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#d0d7e3;
+  text-align:left;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.menu button:hover,
+.menu button.active{
+  background:var(--navy3);
+  color:var(--gold2);
+  border-left:3px solid var(--gold);
+}
+
+.menu button span{
+  width:28px;
+  display:inline-block;
+}
+
+.sidebar-footer{
+  margin-top:30px;
+  padding:15px 10px;
+  border-top:1px solid #34435a;
+  color:#aab5c7;
+  font-size:12px;
+}
+
+/* MAIN */
+
+.main{
+  flex:1;
+  min-width:0;
+}
+
+.topbar{
+  height:72px;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  border-bottom:1px solid var(--border);
+}
+
+.topbar h3{
+  margin:0;
+  font-size:19px;
+}
+
+.admin{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+}
+
+.admin-icon{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--navy);
+  color:var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+}
+
+.content{
+  padding:28px;
+  max-width:1400px;
+  margin:auto;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.welcome{
+  background:linear-gradient(120deg,#101b32,#293d5c);
+  color:white;
+  padding:28px;
+  border-radius:13px;
+  margin-bottom:25px;
+  border-bottom:4px solid var(--gold);
+}
+
+.welcome h2{
+  margin:0 0 9px;
+  color:var(--gold2);
+}
+
+.welcome p{
+  margin:0;
+  color:#d3dae5;
+  font-size:14px;
+}
+
+/* DASHBOARD CARDS */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+
+.card{
+  background:white;
+  padding:21px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  border-bottom:3px solid var(--gold);
+}
+
+.card h4{
+  color:var(--muted);
+  font-size:13px;
+  margin:0 0 15px;
+}
+
+.card strong{
+  font-size:27px;
+  color:var(--navy);
+}
+
+.card .symbol{
+  font-size:22px;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+/* SECTIONS */
+
+.panel{
+  background:white;
+  padding:22px;
+  border-radius:12px;
+  margin-top:22px;
+  border:1px solid var(--border);
+}
+
+.panel h3{
+  margin-top:0;
+  color:var(--navy);
+}
+
+input,select{
+  width:100%;
+  padding:12px;
+  margin:7px 0 14px;
+  border:1px solid #dce1e9;
+  border-radius:7px;
+  font-size:14px;
+  background:white;
+}
+
+label{
+  font-size:13px;
+  font-weight:bold;
+  color:#475569;
+}
+
+.action{
+  background:var(--navy);
+  color:var(--gold2);
+  border:0;
+  padding:12px 20px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.action:hover{
+  background:#293d5c;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  min-width:500px;
+}
+
+th,td{
+  padding:13px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  font-size:13px;
+}
+
+th{
+  background:#f5f2e9;
+  color:var(--navy);
+}
+
+.table-wrap{
+  overflow-x:auto;
+}
+
+.muted{color:var(--muted);font-size:13px}
+
+.badge{
+  display:inline-block;
+  padding:5px 9px;
+  background:#f5edda;
+  color:#8c6921;
+  border-radius:20px;
+  font-size:11px;
+}
+
+.placeholder{
+  text-align:center;
+  padding:60px 20px;
+  color:var(--muted);
+}
+
+.placeholder .big{
+  font-size:42px;
+  margin-bottom:12px;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  color:#8994a7;
+  font-size:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .sidebar{width:210px}
+}
+
+@media(max-width:650px){
+  .app{display:block}
+  .sidebar{
+    width:100%;
+    min-height:auto;
+    padding:12px;
+  }
+  .brand{padding-bottom:12px}
+  .menu-title{padding-top:12px}
+  .menu{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:3px;
+  }
+  .menu button{font-size:12px;padding:10px 6px}
+  .sidebar-footer{display:none}
+  .topbar{height:60px;padding:0 15px}
+  .content{padding:14px}
+  .cards{gap:9px}
+  .card{padding:13px}
+  .card strong{font-size:20px}
+  .welcome{padding:20px}
+}
 </style>
 </head>
+
 <body>
 
-<header>
-<h1>FICE</h1>
-<p>Future Institute of Computer Education</p>
-</header>
+<div class="app">
 
-<nav>
-<button onclick="show('dashboard')">Dashboard</button>
-<button onclick="show('admission')">New Admission</button>
-<button onclick="show('students')">Students</button>
-<button onclick="show('fees')">Fees</button>
-</nav>
+<!-- SIDEBAR -->
 
-<main>
-<div id="dashboard">
-<h2>Dashboard</h2>
-<div class="cards">
-<div class="card"><h3>Total Students</h3><strong id="total">0</strong></div>
-<div class="card"><h3>Total Fees</h3><strong id="feeTotal">₹0</strong></div>
-<div class="card"><h3>Institute</h3><strong>FICE</strong></div>
-</div>
-<section>
-<h3>Welcome to FICE Management System</h3>
-<p class="small">Manage students, admissions and fee records from one place.</p>
-</section>
-</div>
+<aside class="sidebar">
 
-<div id="admission" style="display:none">
-<section>
-<h2>New Student Admission</h2>
-<input id="name" placeholder="Student Name">
-<input id="father" placeholder="Father's Name">
-<input id="phone" placeholder="Mobile Number">
-<input id="course" placeholder="Course Name">
-<input id="fee" type="number" placeholder="Course Fee">
-<button class="action" onclick="addStudent()">Save Admission</button>
-</section>
-</div>
+  <div class="brand">
+    <div class="logo">F</div>
+    <div>
+      <h2>FICE</h2>
+      <p>FUTURE INSTITUTE OF COMPUTER EDUCATION</p>
+    </div>
+  </div>
 
-<div id="students" style="display:none">
-<section>
-<h2>Students List</h2>
-<div id="studentTable"></div>
-</section>
-</div>
+  <div class="menu-title">MAIN MENU</div>
 
-<div id="fees" style="display:none">
-<section>
-<h2>Fee Records</h2>
-<div id="feeTable"></div>
-</section>
+  <nav class="menu">
+    <button class="active" onclick="showPage('dashboard',this)">
+      <span>▦</span> Dashboard
+    </button>
+
+    <button onclick="showPage('admission',this)">
+      <span>＋</span> New Admission
+    </button>
+
+    <button onclick="showPage('students',this)">
+      <span>♙</span> Students
+    </button>
+
+    <button onclick="showPage('fees',this)">
+      <span>₹</span> Fees Management
+    </button>
+
+    <div class="menu-title">ACADEMIC</div>
+
+    <button onclick="showPage('attendance',this)">
+      <span>✓</span> Attendance
+    </button>
+
+    <button onclick="showPage('courses',this)">
+      <span>▤</span> Courses
+    </button>
+
+    <button onclick="showPage('marksheet',this)">
+      <span>▧</span> Marksheet / Result
+    </button>
+
+    <button onclick="showPage('certificate',this)">
+      <span>♧</span> Certificates
+    </button>
+
+    <div class="menu-title">OTHER SERVICES</div>
+
+    <button onclick="showPage('idcard',this)">
+      <span>▣</span> ID Card Generator
+    </button>
+
+    <button onclick="showPage('staff',this)">
+      <span>♙</span> Staff Management
+    </button>
+
+    <button onclick="showPage('settings',this)">
+      <span>⚙️</span> Settings
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    FICE Management System<br>
+    Version 1.0
+  </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+  <div class="topbar">
+    <h3 id="pageTitle">Dashboard</h3>
+    <div class="admin">
+      <div class="admin-icon">F</div>
+      <span>Administrator</span>
+    </div>
+  </div>
+
+  <main class="content">
+
+    <!-- DASHBOARD -->
+
+    <div id="dashboard" class="page active">
+
+      <div class="welcome">
+        <h2>Welcome to FICE!</h2>
+        <p>Institute Management System – Manage your institute from one place.</p>
+      </div>
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="symbol">♙</div>
+          <h4>Total Students</h4>
+          <strong id="total">0</strong>
+        </div>
+
+        <div class="card">
+          <div class="symbol">＋</div>
+          <h4>Total Admissions</h4>
+          <strong id="admissionTotal">0</strong>
+        </div>
+
+        <div class="card">
+          <div class="symbol">₹</div>
+          <h4>Total Course Fees</h4>
+          <strong id="feeTotal">₹0</strong>
+        </div>
+
+        <div class="card">
+          <div class="symbol">◷</div>
+          <h4>Fees Pending</h4>
+          <strong id="pendingTotal">₹0</strong>
+        </div>
+
+      </div>
+
+      <section class="panel">
+        <h3>Welcome to FICE Management System</h3>
+        <p class="muted">
+          Manage admissions, students and fee records easily.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h3>Recent Admissions</h3>
+        <div id="recentStudents" class="muted">
+          No admission records available.
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ADMISSION -->
+
+    <div id="admission" class="page">
+      <section class="panel">
+        <h3>New Student Admission</h3>
+        <p class="muted">Enter student details below.</p>
+
+        <form id="admissionForm">
+
+          <label>Student Name</label>
+          <input id="name" required placeholder="Enter student name">
+
+          <label>Father's Name</label>
+          <input id="father" required placeholder="Enter father's name">
+
+          <label>Mobile Number</label>
+          <input id="phone" type="tel" required
+          pattern="[0-9]{10}" maxlength="10"
+          placeholder="10 digit mobile number">
+
+          <label>Course Name</label>
+          <select id="course" required>
+            <option value="">Select Course</option>
+            <option>ADCA</option>
+            <option>DCA</option>
+            <option>CCC</option>
+            <option>Tally</option>
+            <option>Basic Computer</option>
+            <option>Other</option>
+          </select>
+
+          <label>Total Course Fee (₹)</label>
+          <input id="fee" type="number" min="1" required
+          placeholder="Enter total course fee">
+
+          <label>Fee Paid (₹)</label>
+          <input id="paid" type="number" min="0" value="0" required
+          placeholder="Enter amount paid">
+
+          <button class="action" type="submit">
+            Save Admission
+          </button>
+
+        </form>
+      </section>
+    </div>
+
+    <!-- STUDENTS -->
+
+    <div id="students" class="page">
+      <section class="panel">
+        <h3>Students Management</h3>
+        <p class="muted">All registered students.</p>
+
+        <input id="studentSearch"
+        placeholder="Search student by name or mobile..."
+        oninput="update()">
+
+        <div class="table-wrap" id="studentTable"></div>
+      </section>
+    </div>
+
+    <!-- FEES -->
+
+    <div id="fees" class="page">
+      <section class="panel">
+        <h3>Fees Management</h3>
+        <p class="muted">Student fee and payment records.</p>
+        <div class="table-wrap" id="feeTable"></div>
+      </section>
+    </div>
+
+    <!-- FUTURE MODULES -->
+
+    <div id="attendance" class="page">
+      <section class="panel placeholder">
+        <div class="big">✓</div>
+        <h3>Attendance Management</h3>
+        <p>Student daily attendance system will be added in the next phase.</p>
+      </section>
+    </div>
+
+    <div id="courses" class="page">
+      <section class="panel placeholder">
+        <div class="big">▤</div>
+        <h3>Courses Management</h3>
+        <p>Manage course names, duration and fees in the next phase.</p>
+      </section>
+    </div>
+
+    <div id="marksheet" class="page">
+      <section class="panel placeholder">
+        <div class="big">▧</div>
+        <h3>Marksheet / Result</h3>
+        <p>Student examination and result management will be added soon.</p>
+      </section>
+    </div>
+
+    <div id="certificate" class="page">
+      <section class="panel placeholder">
+        <div class="big">♧</div>
+        <h3>Certificates</h3>
+        <p>Certificate generation will be added in the next phase.</p>
+      </section>
+    </div>
+
+    <div id="idcard" class="page">
+      <section class="panel placeholder">
+        <div class="big">▣</div>
+        <h3>ID Card Generator</h3>
+        <p>Student ID card design and printing will be added soon.</p>
+      </section>
+    </div>
+
+    <div id="staff" class="page">
+      <section class="panel placeholder">
+        <div class="big">♙</div>
+        <h3>Staff Management</h3>
+        <p>Institute staff records will be added in the next phase.</p>
+      </section>
+    </div>
+
+    <div id="settings" class="page">
+      <section class="panel">
+        <h3>Institute Settings</h3>
+        <p><b>Institute:</b> Future Institute of Computer Education</p>
+        <p><b>Short Name:</b> FICE</p>
+        <p><b>Software:</b> Management System</p>
+        <p class="muted">More settings will be added later.</p>
+      </section>
+    </div>
+
+  </main>
+
+  <footer>
+    © FICE – Future Institute of Computer Education
+  </footer>
+
 </div>
-</main>
+</div>
 
 <script>
-let students=JSON.parse(localStorage.getItem("ficeStudents")||"[]");
+
+// STUDENT DATA
+
+let students=[];
+
+try{
+  students=JSON.parse(
+    localStorage.getItem("ficeStudents")||"[]"
+  );
+  if(!Array.isArray(students)) students=[];
+}catch(e){
+  students=[];
+}
+
+// HTML SAFETY
+
+function safe(value){
+  return String(value??"").replace(/[&<>"']/g,function(ch){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[ch];
+  });
+}
+
+// SAVE DATA
 
 function save(){
- localStorage.setItem("ficeStudents",JSON.stringify(students));
- update();
+  try{
+    localStorage.setItem(
+      "ficeStudents",
+      JSON.stringify(students)
+    );
+    update();
+  }catch(e){
+    alert("Data could not be saved in this browser.");
+  }
 }
 
-function show(id){
- ["dashboard","admission","students","fees"].forEach(x=>{
- document.getElementById(x).style.display=x===id?"block":"none";
- });
- update();
+// PAGE NAVIGATION
+
+function showPage(id,button){
+
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".menu button").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  if(button) button.classList.add("active");
+
+  const titles={
+    dashboard:"Dashboard",
+    admission:"New Admission",
+    students:"Students Management",
+    fees:"Fees Management",
+    attendance:"Attendance",
+    courses:"Courses Management",
+    marksheet:"Marksheet / Result",
+    certificate:"Certificates",
+    idcard:"ID Card Generator",
+    staff:"Staff Management",
+    settings:"Institute Settings"
+  };
+
+  document.getElementById("pageTitle").textContent=titles[id];
+
+  update();
 }
 
-function addStudent(){
- let n=document.getElementById("name").value.trim();
- let f=document.getElementById("father").value.trim();
- let p=document.getElementById("phone").value.trim();
- let c=document.getElementById("course").value.trim();
- let fee=Number(document.getElementById("fee").value);
+// NEW ADMISSION
 
- if(!n||!f||!p||!c||!fee){
- alert("Please fill all fields");
- return;
- }
+document.getElementById("admissionForm")
+.addEventListener("submit",function(e){
 
- students.push({n,f,p,c,fee});
- save();
- alert("Admission saved!");
- ["name","father","phone","course","fee"].forEach(x=>document.getElementById(x).value="");
- show("students");
-}
+  e.preventDefault();
+
+  const n=document.getElementById("name").value.trim();
+  const f=document.getElementById("father").value.trim();
+  const p=document.getElementById("phone").value.trim();
+  const c=document.getElementById("course").value;
+  const fee=Number(document.getElementById("fee").value);
+  const paid=Number(document.getElementById("paid").value);
+
+  if(!n||!f||!p||!c||!Number.isFinite(fee)||
+     !Number.isFinite(paid)||fee<=0||paid<0||paid>fee){
+    alert("Please check all admission details.");
+    return;
+  }
+
+  students.push({
+    id:"FICE"+Date.now(),
+    n:n,
+    f:f,
+    p:p,
+    c:c,
+    fee:fee,
+    paid:paid,
+    date:new Date().toLocaleDateString("en-IN")
+  });
+
+  save();
+
+  alert("Admission saved successfully!");
+
+  this.reset();
+
+  document.getElementById("paid").value=0;
+
+  const studentButton=document.querySelector(
+    '.menu button[onclick*="students"]'
+  );
+
+  showPage("students",studentButton);
+});
+
+// UPDATE DASHBOARD AND TABLES
 
 function update(){
- document.getElementById("total").textContent=students.length;
- document.getElementById("feeTotal").textContent="₹"+students.reduce((a,s)=>a+s.fee,0);
 
- document.getElementById("studentTable").innerHTML=
- "<table><tr><th>Name</th><th>Father</th><th>Phone</th><th>Course</th></tr>"+
- students.map(s=>"<tr><td>"+s.n+"</td><td>"+s.f+"</td><td>"+s.p+"</td><td>"+s.c+"</td></tr>").join("")+
- "</table>";
+  const totalFees=students.reduce(
+    (sum,s)=>sum+Number(s.fee||0),0
+  );
 
- document.getElementById("feeTable").innerHTML=
- "<table><tr><th>Name</th><th>Course</th><th>Fee</th></tr>"+
- students.map(s=>"<tr><td>"+s.n+"</td><td>"+s.c+"</td><td>₹"+s.fee+"</td></tr>").join("")+
- "</table>";
+  const paidFees=students.reduce(
+    (sum,s)=>sum+Number(s.paid||0),0
+  );
+
+  const pending=totalFees-paidFees;
+
+  document.getElementById("total").textContent=students.length;
+
+  document.getElementById("admissionTotal").textContent=
+    students.length;
+
+  document.getElementById("feeTotal").textContent=
+    "₹"+totalFees.toLocaleString("en-IN");
+
+  document.getElementById("pendingTotal").textContent=
+    "₹"+pending.toLocaleString("en-IN");
+
+  // STUDENT SEARCH
+
+  const search=(document.getElementById("studentSearch")?.value||"")
+    .toLowerCase();
+
+  const filtered=students.filter(s=>
+    String(s.n||"").toLowerCase().includes(search)||
+    String(s.p||"").includes(search)
+  );
+
+  // STUDENT TABLE
+
+  document.getElementById("studentTable").innerHTML=
+    filtered.length?
+    "<table><tr><th>ID</th><th>Name</th><th>Father</th><th>Mobile</th><th>Course</th></tr>"+
+    filtered.map(s=>
+      "<tr><td>"+safe(s.id)+"</td>"+
+      "<td>"+safe(s.n)+"</td>"+
+      "<td>"+safe(s.f)+"</td>"+
+      "<td>"+safe(s.p)+"</td>"+
+      "<td><span class='badge'>"+safe(s.c)+"</span></td></tr>"
+    ).join("")+"</table>":
+    "<p class='muted'>No student records found.</p>";
+
+  // FEES TABLE
+
+  document.getElementById("feeTable").innerHTML=
+    students.length?
+    "<table><tr><th>Student</th><th>Course</th><th>Total Fee</th><th>Paid</th><th>Pending</th></tr>"+
+    students.map(s=>{
+      const fee=Number(s.fee||0);
+      const paid=Number(s.paid||0);
+      return "<tr><td>"+safe(s.n)+
+      "</td><td>"+safe(s.c)+
+      "</td><td>₹"+fee.toLocaleString("en-IN")+
+      "</td><td>₹"+paid.toLocaleString("en-IN")+
+      "</td><td>₹"+(fee-paid).toLocaleString("en-IN")+
+      "</td></tr>";
+    }).join("")+"</table>":
+    "<p class='muted'>No fee records available.</p>";
+
+  // RECENT ADMISSIONS
+
+  const recent=students.slice(-5).reverse();
+
+  document.getElementById("recentStudents").innerHTML=
+    recent.length?
+    "<div class='table-wrap'><table><tr><th>Name</th><th>Course</th><th>Date</th></tr>"+
+    recent.map(s=>
+      "<tr><td>"+safe(s.n)+"</td>"+
+      "<td>"+safe(s.c)+"</td>"+
+      "<td>"+safe(s.date||"-")+"</td></tr>"
+    ).join("")+"</table></div>":
+    "No admission records available.";
 }
+
+// INITIAL LOAD
+
 update();
+
 </script>
+
 </body>
 </html>
