@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FICE Management System</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#14213d;color:white;padding:22px}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;color:#cbd5e1}
+nav{background:#1e293b;padding:12px;display:flex;gap:10px;flex-wrap:wrap}
+nav button{background:#334155;color:white;border:0;padding:12px;border-radius:7px}
+main{padding:20px;max-width:1100px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px #0001}
+.card h3{color:#64748b;margin:0 0 10px}
+.card strong{font-size:26px;color:#1d4ed8}
+section{background:white;padding:20px;border-radius:12px;margin-top:20px}
+input{padding:12px;width:100%;margin:7px 0;border:1px solid #cbd5e1;border-radius:7px}
+.action{background:#1d4ed8;color:white;border:0;padding:12px 18px;border-radius:7px;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#eaf0ff}
+.small{color:#64748b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>FICE</h1>
+<p>Future Institute of Computer Education</p>
+</header>
+
+<nav>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('admission')">New Admission</button>
+<button onclick="show('students')">Students</button>
+<button onclick="show('fees')">Fees</button>
+</nav>
+
+<main>
+<div id="dashboard">
+<h2>Dashboard</h2>
+<div class="cards">
+<div class="card"><h3>Total Students</h3><strong id="total">0</strong></div>
+<div class="card"><h3>Total Fees</h3><strong id="feeTotal">₹0</strong></div>
+<div class="card"><h3>Institute</h3><strong>FICE</strong></div>
+</div>
+<section>
+<h3>Welcome to FICE Management System</h3>
+<p class="small">Manage students, admissions and fee records from one place.</p>
+</section>
+</div>
+
+<div id="admission" style="display:none">
+<section>
+<h2>New Student Admission</h2>
+<input id="name" placeholder="Student Name">
+<input id="father" placeholder="Father's Name">
+<input id="phone" placeholder="Mobile Number">
+<input id="course" placeholder="Course Name">
+<input id="fee" type="number" placeholder="Course Fee">
+<button class="action" onclick="addStudent()">Save Admission</button>
+</section>
+</div>
+
+<div id="students" style="display:none">
+<section>
+<h2>Students List</h2>
+<div id="studentTable"></div>
+</section>
+</div>
+
+<div id="fees" style="display:none">
+<section>
+<h2>Fee Records</h2>
+<div id="feeTable"></div>
+</section>
+</div>
+</main>
+
+<script>
+let students=JSON.parse(localStorage.getItem("ficeStudents")||"[]");
+
+function save(){
+ localStorage.setItem("ficeStudents",JSON.stringify(students));
+ update();
+}
+
+function show(id){
+ ["dashboard","admission","students","fees"].forEach(x=>{
+ document.getElementById(x).style.display=x===id?"block":"none";
+ });
+ update();
+}
+
+function addStudent(){
+ let n=document.getElementById("name").value.trim();
+ let f=document.getElementById("father").value.trim();
+ let p=document.getElementById("phone").value.trim();
+ let c=document.getElementById("course").value.trim();
+ let fee=Number(document.getElementById("fee").value);
+
+ if(!n||!f||!p||!c||!fee){
+ alert("Please fill all fields");
+ return;
+ }
+
+ students.push({n,f,p,c,fee});
+ save();
+ alert("Admission saved!");
+ ["name","father","phone","course","fee"].forEach(x=>document.getElementById(x).value="");
+ show("students");
+}
+
+function update(){
+ document.getElementById("total").textContent=students.length;
+ document.getElementById("feeTotal").textContent="₹"+students.reduce((a,s)=>a+s.fee,0);
+
+ document.getElementById("studentTable").innerHTML=
+ "<table><tr><th>Name</th><th>Father</th><th>Phone</th><th>Course</th></tr>"+
+ students.map(s=>"<tr><td>"+s.n+"</td><td>"+s.f+"</td><td>"+s.p+"</td><td>"+s.c+"</td></tr>").join("")+
+ "</table>";
+
+ document.getElementById("feeTable").innerHTML=
+ "<table><tr><th>Name</th><th>Course</th><th>Fee</th></tr>"+
+ students.map(s=>"<tr><td>"+s.n+"</td><td>"+s.c+"</td><td>₹"+s.fee+"</td></tr>").join("")+
+ "</table>";
+}
+update();
+</script>
+</body>
+</html>
